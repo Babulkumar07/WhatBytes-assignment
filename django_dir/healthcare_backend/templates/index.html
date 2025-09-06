@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Backend API Test</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Healthcare Backend APIs</h1>
+
+        <div class="card" id="register-card">
+            <h2>Register</h2>
+            <form id="registerForm">
+                <input type="text" id="reg-username" placeholder="Username" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="password" id="reg-password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <p id="reg-message"></p>
+        </div>
+
+        <div class="card" id="login-card">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="login-username" placeholder="Username" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p id="login-message"></p>
+        </div>
+
+        <div class="card" id="test-card">
+            <h2>Test API</h2>
+            <form id="testForm">
+                <input type="text" id="api-url" placeholder="API URL (e.g., /api/patients/)" required>
+                <select id="api-method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                </select>
+                <textarea id="api-body" placeholder="JSON Body (for POST)"></textarea>
+                <button type="submit">Send</button>
+            </form>
+            <div class="response">
+                <h3>Response</h3>
+                <pre id="api-response"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'app.js' %}"></script>
+</body>
+</html>
